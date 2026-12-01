@@ -7,6 +7,8 @@ export type Json =
   | Json[]
 
 export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
     PostgrestVersion: "14.18"
   }
@@ -38,9 +40,9 @@ export type Database = {
           id?: string
           published?: boolean
           published_at?: string | null
-          slug?: string
+          slug: string
           title_en?: string
-          title_fa?: string
+          title_fa: string
           updated_at?: string
         }
         Update: {
@@ -98,7 +100,7 @@ export type Database = {
           published?: boolean
           short_en?: string
           short_fa?: string
-          slug?: string
+          slug: string
           sort_order?: number
           title_en?: string
           title_fa?: string
@@ -136,12 +138,12 @@ export type Database = {
           user_id: string
         }
         Insert: {
-          amount_off?: number
-          coupon_id?: string
+          amount_off: number
+          coupon_id: string
           created_at?: string
           id?: string
-          payment_id?: string
-          user_id?: string
+          payment_id: string
+          user_id: string
         }
         Update: {
           amount_off?: number
@@ -151,7 +153,22 @@ export type Database = {
           payment_id?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "coupon_redemptions_coupon_id_fkey"
+            columns: ["coupon_id"]
+            isOneToOne: false
+            referencedRelation: "coupons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "coupon_redemptions_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       coupons: {
         Row: {
@@ -174,11 +191,11 @@ export type Database = {
         Insert: {
           active?: boolean
           bot_ids?: string[] | null
-          code?: string
+          code: string
           created_at?: string
           expires_at?: string | null
           id?: string
-          kind?: Database["public"]["Enums"]["coupon_kind"]
+          kind: Database["public"]["Enums"]["coupon_kind"]
           max_uses?: number | null
           min_amount?: number
           note?: string | null
@@ -186,7 +203,7 @@ export type Database = {
           per_user_limit?: number
           starts_at?: string | null
           used_count?: number
-          value?: number
+          value: number
         }
         Update: {
           active?: boolean
@@ -227,10 +244,10 @@ export type Database = {
           id?: string
           preview_url?: string | null
           published?: boolean
-          slug?: string
+          slug: string
           sort_order?: number
           title_en?: string
-          title_fa?: string
+          title_fa: string
         }
         Update: {
           created_at?: string
@@ -263,15 +280,15 @@ export type Database = {
         Insert: {
           bot_id?: string | null
           created_at?: string
-          expires_at?: string
+          expires_at: string
           id?: string
           install_url?: string | null
           license_key?: string
           order_id?: string | null
-          plan_months?: number
+          plan_months: number
           starts_at?: string
           status?: Database["public"]["Enums"]["license_status"]
-          user_id?: string
+          user_id: string
         }
         Update: {
           bot_id?: string | null
@@ -286,7 +303,22 @@ export type Database = {
           status?: Database["public"]["Enums"]["license_status"]
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "licenses_bot_id_fkey"
+            columns: ["bot_id"]
+            isOneToOne: false
+            referencedRelation: "bots"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "licenses_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       messages: {
         Row: {
@@ -298,12 +330,12 @@ export type Database = {
           name: string
         }
         Insert: {
-          body?: string
-          contact?: string
+          body: string
+          contact: string
           created_at?: string
           id?: string
           is_read?: boolean
-          name?: string
+          name: string
         }
         Update: {
           body?: string
@@ -328,9 +360,9 @@ export type Database = {
           created_at?: string
           error?: string | null
           id?: string
-          kind?: string
+          kind: string
           ref_id?: string | null
-          status?: string
+          status: string
         }
         Update: {
           created_at?: string
@@ -367,9 +399,9 @@ export type Database = {
           payment_id?: string | null
           plan_months?: number | null
           status?: Database["public"]["Enums"]["order_status"]
-          type?: Database["public"]["Enums"]["order_type"]
+          type: Database["public"]["Enums"]["order_type"]
           unit_price?: number | null
-          user_id?: string
+          user_id: string
         }
         Update: {
           admin_note?: string | null
@@ -385,7 +417,22 @@ export type Database = {
           unit_price?: number | null
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "orders_bot_id_fkey"
+            columns: ["bot_id"]
+            isOneToOne: false
+            referencedRelation: "bots"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       payments: {
         Row: {
@@ -411,7 +458,7 @@ export type Database = {
         }
         Insert: {
           admin_note?: string | null
-          amount?: number
+          amount: number
           coupon_id?: string | null
           created_at?: string
           discount_amount?: number
@@ -419,7 +466,7 @@ export type Database = {
           gateway_provider?: string | null
           gateway_ref?: string | null
           id?: string
-          method?: Database["public"]["Enums"]["payment_method"]
+          method: Database["public"]["Enums"]["payment_method"]
           paid_at?: string | null
           payer_note?: string | null
           receipt_path?: string | null
@@ -427,8 +474,8 @@ export type Database = {
           reviewed_at?: string | null
           reviewed_by?: string | null
           status?: Database["public"]["Enums"]["payment_status"]
-          subtotal?: number
-          user_id?: string
+          subtotal: number
+          user_id: string
         }
         Update: {
           admin_note?: string | null
@@ -451,7 +498,15 @@ export type Database = {
           subtotal?: number
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "payments_coupon_id_fkey"
+            columns: ["coupon_id"]
+            isOneToOne: false
+            referencedRelation: "coupons"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       portfolio_items: {
         Row: {
@@ -477,10 +532,10 @@ export type Database = {
           kind?: string
           link?: string | null
           published?: boolean
-          slug?: string
+          slug: string
           sort_order?: number
           title_en?: string
-          title_fa?: string
+          title_fa: string
         }
         Update: {
           created_at?: string
@@ -505,7 +560,7 @@ export type Database = {
           value: Json
         }
         Insert: {
-          key?: string
+          key: string
           updated_at?: string
           value?: Json
         }
@@ -525,7 +580,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
-          bot_id?: string
+          bot_id: string
           install_url?: string | null
           note_en?: string | null
           note_fa?: string | null
@@ -538,7 +593,15 @@ export type Database = {
           note_fa?: string | null
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "product_delivery_bot_id_fkey"
+            columns: ["bot_id"]
+            isOneToOne: true
+            referencedRelation: "bots"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
@@ -551,7 +614,7 @@ export type Database = {
         Insert: {
           created_at?: string
           display_name?: string | null
-          id?: string
+          id: string
           referral_code?: string
           referred_by?: string | null
         }
@@ -576,8 +639,8 @@ export type Database = {
         Insert: {
           created_at?: string
           id?: string
-          referred_id?: string
-          referrer_id?: string
+          referred_id: string
+          referrer_id: string
           reward_coupon_id?: string | null
           rewarded_at?: string | null
         }
@@ -589,7 +652,15 @@ export type Database = {
           reward_coupon_id?: string | null
           rewarded_at?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "referrals_reward_coupon_id_fkey"
+            columns: ["reward_coupon_id"]
+            isOneToOne: false
+            referencedRelation: "coupons"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       reviews: {
         Row: {
@@ -602,13 +673,13 @@ export type Database = {
           user_id: string
         }
         Insert: {
-          body?: string
-          bot_id?: string
+          body: string
+          bot_id: string
           created_at?: string
           id?: string
-          rating?: number
+          rating: number
           status?: Database["public"]["Enums"]["moderation_status"]
-          user_id?: string
+          user_id: string
         }
         Update: {
           body?: string
@@ -619,7 +690,15 @@ export type Database = {
           status?: Database["public"]["Enums"]["moderation_status"]
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "reviews_bot_id_fkey"
+            columns: ["bot_id"]
+            isOneToOne: false
+            referencedRelation: "bots"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       secret_settings: {
         Row: {
@@ -628,9 +707,9 @@ export type Database = {
           value: string
         }
         Insert: {
-          key?: string
+          key: string
           updated_at?: string
-          value?: string
+          value: string
         }
         Update: {
           key?: string
@@ -651,7 +730,7 @@ export type Database = {
           last_seen?: string
           message?: string | null
           meta?: Json
-          name?: string
+          name: string
           status?: string
         }
         Update: {
@@ -703,7 +782,7 @@ export type Database = {
           value: Json
         }
         Insert: {
-          key?: string
+          key: string
           updated_at?: string
           value?: Json
         }
@@ -724,12 +803,12 @@ export type Database = {
           ticket_id: string
         }
         Insert: {
-          author_id?: string
-          body?: string
+          author_id: string
+          body: string
           created_at?: string
           id?: string
           is_staff?: boolean
-          ticket_id?: string
+          ticket_id: string
         }
         Update: {
           author_id?: string
@@ -739,7 +818,15 @@ export type Database = {
           is_staff?: boolean
           ticket_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "ticket_messages_ticket_id_fkey"
+            columns: ["ticket_id"]
+            isOneToOne: false
+            referencedRelation: "tickets"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       tickets: {
         Row: {
@@ -756,9 +843,9 @@ export type Database = {
           id?: string
           order_id?: string | null
           status?: Database["public"]["Enums"]["ticket_status"]
-          subject?: string
+          subject: string
           updated_at?: string
-          user_id?: string
+          user_id: string
         }
         Update: {
           created_at?: string
@@ -769,7 +856,15 @@ export type Database = {
           updated_at?: string
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "tickets_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_roles: {
         Row: {
@@ -779,8 +874,8 @@ export type Database = {
         }
         Insert: {
           id?: string
-          role?: Database["public"]["Enums"]["app_role"]
-          user_id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
         }
         Update: {
           id?: string
@@ -794,32 +889,38 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      admin_list_customers: {
-        Args: Record<PropertyKey, never>
-        Returns: {
-          id: string
-          email: string | null
-          display_name: string | null
-          created_at: string
-          last_sign_in_at: string | null
-          orders_count: number
-          active_licenses_count: number
-        }[]
+      _mark_paid: {
+        Args: { p_payment: string; p_reviewer?: string }
+        Returns: undefined
       }
-      admin_review_payment: {
+      _release_payment: {
         Args: {
+          p_note?: string
           p_payment: string
-          p_approve: boolean
-          p_note?: string | null
+          p_reviewer?: string
+          p_status: Database["public"]["Enums"]["payment_status"]
         }
         Returns: undefined
       }
+      _require_admin: { Args: never; Returns: undefined }
+      admin_list_customers: {
+        Args: never
+        Returns: {
+          active_licenses_count: number
+          created_at: string
+          display_name: string
+          email: string
+          id: string
+          last_sign_in_at: string
+          orders_count: number
+        }[]
+      }
+      admin_review_payment: {
+        Args: { p_approve: boolean; p_note?: string; p_payment: string }
+        Returns: undefined
+      }
       admin_sales_summary: {
-        Args: {
-          p_from: string
-          p_to: string
-          p_bucket?: string | null
-        }
+        Args: { p_bucket?: string; p_from: string; p_to: string }
         Returns: {
           bucket: string
           payments_count: number
@@ -827,124 +928,79 @@ export type Database = {
         }[]
       }
       admin_secret_status: {
-        Args: Record<PropertyKey, never>
+        Args: never
         Returns: {
-          key: string
+          hint: string
           is_set: boolean
-          hint: string | null
-          updated_at: string | null
+          key: string
+          updated_at: string
         }[]
       }
       admin_set_secret: {
-        Args: {
-          p_key: string
-          p_value: string
-        }
+        Args: { p_key: string; p_value: string }
         Returns: undefined
       }
       admin_set_user_role: {
         Args: {
-          p_user: string
-          p_role: Database["public"]["Enums"]["app_role"]
           p_grant: boolean
+          p_role: Database["public"]["Enums"]["app_role"]
+          p_user: string
         }
         Returns: undefined
       }
-      admin_system_status: {
-        Args: Record<PropertyKey, never>
-        Returns: Json
-      }
+      admin_system_status: { Args: never; Returns: Json }
       bot_rating_summary: {
-        Args: {
-          p_bot: string
-        }
+        Args: { p_bot: string }
         Returns: {
-          review_count: number
           average_rating: number
+          review_count: number
         }[]
       }
-      cancel_payment: {
-        Args: {
-          p_payment: string
-        }
-        Returns: undefined
-      }
-      claim_referral: {
-        Args: {
-          p_code: string
-        }
-        Returns: boolean
-      }
+      cancel_payment: { Args: { p_payment: string }; Returns: undefined }
+      claim_referral: { Args: { p_code: string }; Returns: boolean }
       create_checkout: {
         Args: {
+          coupon_code?: string
           items: Json
-          coupon_code?: string | null
-          method?: Database["public"]["Enums"]["payment_method"] | null
+          method?: Database["public"]["Enums"]["payment_method"]
         }
         Returns: Json
       }
-      gateway_mark_failed: {
-        Args: {
-          p_payment: string
-        }
-        Returns: undefined
-      }
+      gateway_mark_failed: { Args: { p_payment: string }; Returns: undefined }
       gateway_mark_paid: {
-        Args: {
-          p_payment: string
-          p_authority: string
-          p_ref: string
-        }
+        Args: { p_authority: string; p_payment: string; p_ref: string }
         Returns: undefined
       }
-      get_checkout_options: {
-        Args: Record<PropertyKey, never>
-        Returns: Json
-      }
+      get_checkout_options: { Args: never; Returns: Json }
       get_public_reviews: {
-        Args: {
-          p_bot: string
-          p_limit?: number | null
-        }
+        Args: { p_bot: string; p_limit?: number }
         Returns: {
+          author_name: string
+          body: string
+          created_at: string
           id: string
           rating: number
-          body: string
-          author_name: string
-          created_at: string
         }[]
       }
       has_role: {
         Args: {
-          _user_id: string
           _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
         }
         Returns: boolean
       }
       is_public_site_setting: {
-        Args: {
-          setting_key: string
-          setting_value: Json
-        }
+        Args: { setting_key: string; setting_value: Json }
         Returns: boolean
       }
-      my_referral_summary: {
-        Args: Record<PropertyKey, never>
-        Returns: Json
-      }
-      quote_cart: {
-        Args: {
-          items: Json
-          coupon_code?: string | null
-        }
-        Returns: Json
-      }
+      my_referral_summary: { Args: never; Returns: Json }
+      quote_cart: { Args: { coupon_code?: string; items: Json }; Returns: Json }
       submit_card_receipt: {
         Args: {
-          p_payment: string
+          p_note?: string
           p_path: string
-          p_reference?: string | null
-          p_note?: string | null
+          p_payment: string
+          p_reference?: string
         }
         Returns: undefined
       }
@@ -980,7 +1036,7 @@ export type Database = {
 
 type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
 
-type DefaultSchema = DatabaseWithoutInternals[Extract<keyof DatabaseWithoutInternals, "public">]
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
