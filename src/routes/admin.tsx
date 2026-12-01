@@ -14,6 +14,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { PaymentsTab, LicensesTab, MembersTab, CouponsTab } from "@/components/admin/OpsTabs";
+import { Receipt, KeyRound, Users, TicketPercent } from "lucide-react";
 import { serviceIconNames, ServiceIcon } from "./services";
 
 export const Route = createFileRoute("/admin")({
@@ -31,7 +33,7 @@ export const Route = createFileRoute("/admin")({
   component: Admin,
 });
 
-type Tab = "general" | "bots" | "services" | "messages";
+type Tab = "general" | "bots" | "services" | "messages" | "payments" | "licenses" | "members" | "coupons";
 
 function Admin() {
   const nav = useNavigate();
@@ -65,7 +67,7 @@ function Admin() {
       </div>
     );
 
-  const tabs: [Tab, string, typeof BotIcon][] = [["bots", "ربات‌ها", BotIcon], ["services", "خدمات", Layers], ["general", "تنظیمات و متن‌ها", Settings], ["messages", "پیام‌ها", Inbox]];
+  const tabs: [Tab, string, typeof BotIcon][] = [["payments", "سفارش‌ها و پرداخت‌ها", Receipt], ["licenses", "لایسنس‌ها", KeyRound], ["members", "اعضا", Users], ["coupons", "کدهای تخفیف", TicketPercent], ["bots", "ربات‌ها", BotIcon], ["services", "خدمات", Layers], ["general", "تنظیمات و متن‌ها", Settings], ["messages", "پیام‌ها", Inbox]];
   return (
     <div dir="rtl" className="min-h-screen flex flex-col md:flex-row">
       <aside className="md:w-64 md:min-h-screen bg-sidebar border-e border-sidebar-border p-4 flex md:flex-col gap-2 overflow-x-auto">
@@ -88,6 +90,10 @@ function Admin() {
         {tab === "services" && <ServicesTab />}
         {tab === "general" && <GeneralTab />}
         {tab === "messages" && <MessagesTab />}
+        {tab === "payments" && <PaymentsTab />}
+        {tab === "licenses" && <LicensesTab />}
+        {tab === "members" && <MembersTab />}
+        {tab === "coupons" && <CouponsTab />}
       </main>
     </div>
   );
