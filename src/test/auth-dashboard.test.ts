@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { authCallbackError, safeRedirect } from "@/lib/auth";
+import { authCallbackError, canonicalSiteUrl, safeRedirect } from "@/lib/auth";
 import { remainingDays } from "@/lib/dashboard";
 
 describe("customer auth redirect", () => {
@@ -18,6 +18,21 @@ describe("customer auth redirect", () => {
     expect(authCallbackError("#error=access_denied&error_code=otp_expired")).toBe("otp_expired");
     expect(authCallbackError("#error=access_denied")).toBe("unknown");
     expect(authCallbackError("#type=recovery&access_token=token")).toBeUndefined();
+  });
+
+  it("moves Lovable preview URLs to the canonical site without losing auth callbacks", () => {
+    expect(canonicalSiteUrl({
+      hostname: "pagecraft-owner-panel.lovable.app",
+      pathname: "/auth",
+      search: "?source=email",
+      hash: "#access_token=token&type=recovery",
+    })).toBe("https://skteam.ir/auth?source=email#access_token=token&type=recovery");
+    expect(canonicalSiteUrl({
+      hostname: "skteam.ir",
+      pathname: "/auth",
+      search: "",
+      hash: "",
+    })).toBeUndefined();
   });
 });
 

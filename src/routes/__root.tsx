@@ -18,7 +18,7 @@ import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
-import { authCallbackError } from "@/lib/auth";
+import { authCallbackError, canonicalSiteUrl } from "@/lib/auth";
 
 function NotFoundComponent() {
   return (
@@ -129,6 +129,12 @@ function RootComponent() {
   const bare = path.startsWith("/admin") || path.startsWith("/auth");
 
   useEffect(() => {
+    const canonicalUrl = canonicalSiteUrl(window.location);
+    if (canonicalUrl) {
+      window.location.replace(canonicalUrl);
+      return;
+    }
+
     if (path !== "/auth" && authCallbackError(window.location.hash)) {
       window.location.replace(`/auth${window.location.hash}`);
       return;
