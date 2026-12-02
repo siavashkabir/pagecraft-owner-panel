@@ -1,0 +1,20 @@
+name = "pagecraft-owner-panel"
+type = "javascript"
+account_id = ""
+workers_dev = true
+routes = []
+zone_id = ""
+observability = { enabled = true }
+
+[env.production]
+name = "pagecraft-owner-panel-production"
+route = ""
+zone_id = ""
+
+[build]
+command = "npm run build"
+cwd = "./"
+
+[build.upload]
+format = "modules"
+main = "./server.js"
