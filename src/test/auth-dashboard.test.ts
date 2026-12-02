@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { safeRedirect } from "@/lib/auth";
+import { authCallbackError, safeRedirect } from "@/lib/auth";
 import { remainingDays } from "@/lib/dashboard";
 
 describe("customer auth redirect", () => {
@@ -12,6 +12,12 @@ describe("customer auth redirect", () => {
     expect(safeRedirect("https://example.com")).toBeUndefined();
     expect(safeRedirect("//example.com/dashboard")).toBeUndefined();
     expect(safeRedirect(undefined)).toBeUndefined();
+  });
+
+  it("recognizes expired and other denied auth callbacks", () => {
+    expect(authCallbackError("#error=access_denied&error_code=otp_expired")).toBe("otp_expired");
+    expect(authCallbackError("#error=access_denied")).toBe("unknown");
+    expect(authCallbackError("#type=recovery&access_token=token")).toBeUndefined();
   });
 });
 

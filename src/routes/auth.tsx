@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Languages, MailCheck } from "lucide-react";
 import logo from "@/assets/skteam_ring_transparent.png.asset.json";
 import { supabase } from "@/integrations/supabase/client";
-import { safeRedirect } from "@/lib/auth";
+import { authCallbackError, safeRedirect } from "@/lib/auth";
 import { useLang } from "@/lib/lang";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -51,6 +51,19 @@ function AuthPage() {
   const [recoverySent, setRecoverySent] = useState(false);
 
   useEffect(() => {
+    const callbackError = authCallbackError(window.location.hash);
+    if (callbackError === "otp_expired") {
+      setMode("recover");
+      setError(fa
+        ? "لینک بازیابی نامعتبر یا منقضی شده است. ایمیل را دوباره وارد کنید تا لینک تازه ارسال شود."
+        : "The recovery link is invalid or expired. Enter your email to request a new link.");
+    } else if (callbackError) {
+      setMode("recover");
+      setError(fa
+        ? "لینک بازیابی قابل استفاده نیست. لطفاً دوباره لینک دریافت کنید."
+        : "The recovery link could not be used. Please request a new link.");
+    }
+
     const { data } = supabase.auth.onAuthStateChange((event) => {
       if (event === "PASSWORD_RECOVERY") {
         setMode("reset");
@@ -61,7 +74,7 @@ function AuthPage() {
       }
     });
     return () => data.subscription.unsubscribe();
-  }, []);
+  }, [fa]);
 
   const destination = async (userId: string) => {
     if (requestedRedirect) return requestedRedirect;

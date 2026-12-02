@@ -18,6 +18,7 @@ import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
+import { authCallbackError } from "@/lib/auth";
 
 function NotFoundComponent() {
   return (
@@ -128,7 +129,16 @@ function RootComponent() {
   const bare = path.startsWith("/admin") || path.startsWith("/auth");
 
   useEffect(() => {
+    if (path !== "/auth" && authCallbackError(window.location.hash)) {
+      window.location.replace(`/auth${window.location.hash}`);
+      return;
+    }
+
     const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "PASSWORD_RECOVERY" && path !== "/auth") {
+        window.location.replace(`/auth${window.location.hash}`);
+        return;
+      }
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
       if (event === "SIGNED_OUT") {
         queryClient.setQueryData(["auth-session"], null);
@@ -138,7 +148,7 @@ function RootComponent() {
       if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
     });
     return () => data.subscription.unsubscribe();
-  }, [queryClient, router]);
+  }, [path, queryClient, router]);
 
   return (
     <QueryClientProvider client={queryClient}>
