@@ -1,43 +1,34 @@
 # راهنمای Deploy روی Cloudflare
 
-پروژه شما آماده برای deployment روی Cloudflare است. برای نهایی کردن:
+پروژه برای deployment روی Cloudflare Workers و دامنه‌های `skteam.ir` و
+`www.skteam.ir` آماده است.
 
 ## مراحل Deploy:
 
 ### 1️⃣ Login به Cloudflare
 ```bash
-wrangler login
+npx wrangler login
 ```
 این دستور مرورگر شما را باز می‌کند تا با حساب Cloudflare وارد شوید.
 
-### 2️⃣ تنظیم wrangler.toml
-فایل `wrangler.toml` در ریشه پروژه ایجاد شده است. نیاز دارید:
-
-- **account_id**: از Cloudflare Dashboard بگیرید
-  - به https://dash.cloudflare.com/ بروید
-  - Account ID را از sidebar کپی کنید
-
-- **zone_id** (اختیاری): اگر دامنه قبلاً روی Cloudflare است
-
-### 3️⃣ Deploy پروژه
+### 2️⃣ Deploy پروژه
 ```bash
-wrangler deploy
+npm run deploy
 ```
 
-### 4️⃣ اضافه کردن دامنه سفارشی
-بعد از Deploy موفق:
-1. به https://dash.cloudflare.com/ بروید
-2. دامنه خود را اضافه کنید
-3. DNS recordهای Cloudflare را تنظیم کنید
-4. دامنه را به Worker متصل کنید
+دامنه `skteam.ir` باید پیش از deploy در همان حساب Cloudflare ثبت و فعال باشد.
+Wrangler هر دو نام `skteam.ir` و `www.skteam.ir` را به‌صورت Custom Domain به
+Worker متصل می‌کند.
 
 ---
 
 ## نکات مهم:
 
-✅ **Build Output**: `.output/` توسط Nitro تولید شده است
-✅ **Server Entry**: `src/server.ts` استفاده می‌شود
-✅ **Environment Variables**: `.env` برای متغیرهای محیط استفاده کنید
+- **Build Output**: `.output/` توسط Nitro تولید می‌شود
+- **Server Entry**: `.output/server/index.mjs`
+- **Static Assets**: `.output/public`
+- **Environment Variables**: متغیرهای عمومی در فایل محیط پروژه قرار دارند؛
+  مقدارهای محرمانه باید با `npx wrangler secret put SECRET_NAME` تعریف شوند.
 
 ---
 
@@ -45,6 +36,6 @@ wrangler deploy
 
 اگر مشکلی داشتید، دستور زیر را اجرا کنید:
 ```bash
-wrangler tail
+npx wrangler tail
 ```
 این لاگهای realtime Cloudflare را نشان می‌دهد.
