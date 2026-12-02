@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Languages, MailCheck } from "lucide-react";
 import logo from "@/assets/skteam_ring_transparent.png.asset.json";
 import { supabase } from "@/integrations/supabase/client";
-import { authCallbackError, safeRedirect } from "@/lib/auth";
+import { authCallbackError, isRecoveryCallback, safeRedirect } from "@/lib/auth";
 import { useLang } from "@/lib/lang";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -52,6 +52,7 @@ function AuthPage() {
 
   useEffect(() => {
     const callbackError = authCallbackError(window.location.hash);
+    const recoveryCallback = isRecoveryCallback(window.location.hash);
     if (callbackError === "otp_expired") {
       setMode("recover");
       setError(fa
@@ -62,6 +63,12 @@ function AuthPage() {
       setError(fa
         ? "لینک بازیابی قابل استفاده نیست. لطفاً دوباره لینک دریافت کنید."
         : "The recovery link could not be used. Please request a new link.");
+    } else if (recoveryCallback) {
+      setMode("reset");
+      setConfirmed(false);
+      setRecoverySent(false);
+      setPassword("");
+      setError("");
     }
 
     const { data } = supabase.auth.onAuthStateChange((event) => {

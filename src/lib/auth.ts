@@ -15,3 +15,8 @@ export function authCallbackError(hash: string): string | undefined {
   if (params.get("error") !== "access_denied") return undefined;
   return params.get("error_code") ?? "unknown";
 }
+
+export function isRecoveryCallback(hash: string): boolean {
+  const params = new URLSearchParams(hash.replace(/^#/, ""));
+  return params.get("type") === "recovery" && Boolean(params.get("access_token"));
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { authCallbackError, canonicalSiteUrl, safeRedirect } from "@/lib/auth";
+import { authCallbackError, canonicalSiteUrl, isRecoveryCallback, safeRedirect } from "@/lib/auth";
 import { remainingDays } from "@/lib/dashboard";
 
 describe("customer auth redirect", () => {
@@ -33,6 +33,12 @@ describe("customer auth redirect", () => {
       search: "",
       hash: "",
     })).toBeUndefined();
+  });
+
+  it("recognizes implicit recovery tokens after a cross-domain redirect", () => {
+    expect(isRecoveryCallback("#access_token=token&type=recovery")).toBe(true);
+    expect(isRecoveryCallback("#access_token=token&type=signup")).toBe(false);
+    expect(isRecoveryCallback("#type=recovery")).toBe(false);
   });
 });
 
