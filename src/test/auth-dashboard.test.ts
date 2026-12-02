@@ -20,7 +20,7 @@ describe("customer auth redirect", () => {
     expect(authCallbackError("#type=recovery&access_token=token")).toBeUndefined();
   });
 
-  it("moves Lovable preview URLs to the canonical site without losing auth callbacks", () => {
+  it("moves alternate hosts to the canonical site without losing auth callbacks", () => {
     expect(canonicalSiteUrl({
       hostname: "pagecraft-owner-panel.lovable.app",
       pathname: "/auth",
@@ -33,6 +33,12 @@ describe("customer auth redirect", () => {
       search: "",
       hash: "",
     })).toBeUndefined();
+    expect(canonicalSiteUrl({
+      hostname: "www.skteam.ir",
+      pathname: "/auth",
+      search: "",
+      hash: "#type=recovery",
+    })).toBe("https://skteam.ir/auth#type=recovery");
   });
 
   it("recognizes implicit recovery tokens after a cross-domain redirect", () => {

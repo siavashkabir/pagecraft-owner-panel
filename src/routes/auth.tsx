@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Languages, MailCheck } from "lucide-react";
 import logo from "@/assets/skteam_ring_transparent.png.asset.json";
 import { supabase } from "@/integrations/supabase/client";
-import { authCallbackError, isRecoveryCallback, safeRedirect } from "@/lib/auth";
+import { authCallbackError, CANONICAL_SITE_ORIGIN, isRecoveryCallback, safeRedirect } from "@/lib/auth";
 import { useLang } from "@/lib/lang";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,6 +33,15 @@ function authError(error: Error, fa: boolean) {
   if (message.includes("invalid login")) return fa ? "ایمیل یا رمز عبور درست نیست." : "Email or password is incorrect.";
   if (message.includes("email not confirmed")) return fa ? "ابتدا لینک تأیید ارسال‌شده به ایمیل را باز کنید." : "Please confirm your email first.";
   if (message.includes("already registered")) return fa ? "این ایمیل قبلاً ثبت شده است؛ وارد شوید." : "This email is already registered; sign in instead.";
+  if (message.includes("rate limit") || message.includes("too many requests")) return fa
+    ? "درخواست‌ها بیش از حد است. چند دقیقه صبر کنید و دوباره تلاش کنید."
+    : "Too many requests. Please wait a few minutes and try again.";
+  if (message.includes("redirect") || message.includes("not allowed")) return fa
+    ? "آدرس بازگشت پذیرفته نشد. صفحه را از skteam.ir/auth باز کنید."
+    : "The return address was rejected. Open skteam.ir/auth and try again.";
+  if (message.includes("sending") || message.includes("mailer") || message.includes("email provider")) return fa
+    ? "سرویس ارسال ایمیل موقتاً در دسترس نیست. چند دقیقه دیگر دوباره تلاش کنید."
+    : "The email delivery service is temporarily unavailable. Try again in a few minutes.";
   return fa ? "عملیات انجام نشد. اطلاعات را بررسی کنید و دوباره تلاش کنید." : "The request could not be completed. Please check your details and try again.";
 }
 
@@ -94,8 +103,8 @@ function AuthPage() {
     setBusy(true);
     setError("");
     if (mode === "recover") {
-      const { error: recoveryError } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/auth`,
+      const { error: recoveryError } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
+        redirectTo: `${CANONICAL_SITE_ORIGIN}/auth`,
       });
       setBusy(false);
       if (recoveryError) {
@@ -134,7 +143,7 @@ function AuthPage() {
       password,
       options: {
         data: { display_name: name.trim() },
-        emailRedirectTo: `${window.location.origin}${target}`,
+        emailRedirectTo: `${CANONICAL_SITE_ORIGIN}${target}`,
       },
     });
     setBusy(false);
