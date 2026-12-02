@@ -40,10 +40,11 @@ function CheckoutPage() {
       if (error) {
         setErrorMsg('خطا در دریافت روش‌های پرداخت.');
       } else {
-        setOptions(data);
+        const opts = data as any;
+        setOptions(opts);
         // انتخاب پیش‌فرض اولین روش فعال
-        if (data?.card_to_card?.enabled) setMethod('card_to_card');
-        else if (data?.gateway?.enabled) setMethod('gateway');
+        if (opts?.card_to_card?.enabled) setMethod('card_to_card');
+        else if (opts?.gateway?.enabled) setMethod('gateway');
       }
       setLoading(false);
     }
@@ -61,7 +62,7 @@ function CheckoutPage() {
     // فراخوانی تابع دیتابیس برای ساخت Payment
     const { data, error } = await supabase.rpc('create_checkout', {
       items: items,
-      coupon_code: couponCode.trim() || null,
+      coupon_code: (couponCode.trim() || null) as unknown as string,
       method: method
     });
 
@@ -73,10 +74,11 @@ function CheckoutPage() {
     }
 
     // اگر موفق بود، سبد خرید را خالی کن و به صفحه پرداخت برو
-    if (data?.payment_id) {
+    const result = data as { payment_id?: string } | null;
+    if (result?.payment_id) {
       clearCart();
       // در TanStack Router برای رفتن به مسیر داینامیک
-      window.location.href = `/payment/${data.payment_id}`;
+      window.location.href = `/payment/${result.payment_id}`;
     }
   }
 

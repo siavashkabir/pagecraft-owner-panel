@@ -31,7 +31,7 @@ export function PaymentsTab() {
   const { data = [] } = useQuery({
     queryKey: ["admin-payments", filter],
     queryFn: async () => {
-      let q = supabase.from("payments").select("*, orders(id, bot_id, plan_months, type, bots(title))").order("created_at", { ascending: false }).limit(200);
+      let q = supabase.from("payments").select("*, orders(id, bot_id, plan_months, type, bots(title:title_fa))").order("created_at", { ascending: false }).limit(200);
       if (filter !== "all") q = q.eq("status", filter);
       const { data, error } = await q;
       if (error) throw error;
@@ -87,7 +87,7 @@ export function LicensesTab() {
   const qc = useQueryClient();
   const { data = [] } = useQuery({
     queryKey: ["admin-licenses"],
-    queryFn: async () => (await supabase.from("licenses").select("*, bots(title)").order("created_at", { ascending: false }).limit(300)).data ?? [],
+    queryFn: async () => (await supabase.from("licenses").select("*, bots(title:title_fa)").order("created_at", { ascending: false }).limit(300)).data ?? [],
   });
   const revoke = async (id: string) => {
     if (!confirm("این لایسنس باطل شود؟")) return;
