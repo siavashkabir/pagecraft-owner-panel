@@ -18,6 +18,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "SK Team", url: "https://pagecraft-owner-panel.lovable.app/", potentialAction: { "@type": "SearchAction", target: "https://pagecraft-owner-panel.lovable.app/shop?q={search_term_string}", "query-input": "required name=search_term_string" } }) }],
   }),
   loader: ({ context: { queryClient } }) =>
     Promise.all([queryClient.ensureQueryData(settingsQuery), queryClient.ensureQueryData(botsQuery), queryClient.ensureQueryData(servicesQuery)]),
@@ -65,7 +66,14 @@ function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 -mt-10 relative">
+      <section className="mx-auto max-w-7xl px-4 -mt-10 mb-16 relative">
+        <Link to="/saas" className="block glass rounded-3xl p-7 md:p-10 hover:border-primary transition-colors grid md:grid-cols-[1fr_auto] gap-5 items-center">
+          <div className="min-w-0"><p className="text-accent text-xs mb-2" dir="ltr">NEW · SAAS PLATFORM</p><h2 className="text-2xl md:text-3xl font-black mb-2">{fa ? "سایت تخصصی صنف خود را اجاره کنید" : "Rent a website built for your industry"}</h2><p className="text-muted-foreground">{fa ? "املاک، پزشکی، رستوران، فروشگاه و هر شغل دیگر؛ با هاست، پنل فارسی و هوش مصنوعی." : "Real estate, clinics, restaurants, retail and more; hosting, admin panel and AI included."}</p></div>
+          <span className="inline-flex items-center gap-2 rounded-full bg-gradient-primary text-primary-foreground shadow-glow px-6 py-3 font-bold shrink-0"><Rocket className="h-4 w-4" />{fa ? "مشاهده پلتفرم" : "Explore"}</span>
+        </Link>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 relative">
         <div className="grid md:grid-cols-3 gap-4">
           {[[Zap, "t1", "t1d"], [ShieldCheck, "t2", "t2d"], [Headphones, "t3", "t3d"]].map(([Icon, a, b]: any) => (
             <div key={a} className="glass rounded-2xl p-6 flex gap-4 items-start">
