@@ -4,7 +4,7 @@ import logo from "@/assets/skteam_ring_transparent.png.asset.json";
 import { settingsQuery } from "@/lib/content";
 import { useLang } from "@/lib/lang";
 
-export const Route = createFileRoute("/about")({
+export const Route = createFileRoute("/about")({ staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "درباره ما | SK Team" },

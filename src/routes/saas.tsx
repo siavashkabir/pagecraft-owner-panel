@@ -7,7 +7,7 @@ import { settingsQuery } from "@/lib/content";
 import { useLang } from "@/lib/lang";
 import { industries, waasBenefits, waasSteps, rentalPlans } from "@/lib/waas";
 
-export const Route = createFileRoute("/saas")({
+export const Route = createFileRoute("/saas")({ staticData: { sitemap: true },
   head: () => ({ meta: pageMeta("اجاره سایت اصناف | پلتفرم SaaS اس‌کی تیم", "اجاره سایت آماده و اختصاصی برای املاک، پزشکان، رستوران، فروشگاه و هر صنف؛ با هاست، SSL، پنل فارسی، چت‌بات هوش مصنوعی و سئو.") }),
   component: SaasPage,
 });

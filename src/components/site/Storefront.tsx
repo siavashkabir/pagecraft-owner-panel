@@ -7,13 +7,17 @@ import { useLang } from "@/lib/lang";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { BotCard } from "./BotCard";
-import { Link } from "@tanstack/react-router";
+import { Link, useSearch, useNavigate } from "@tanstack/react-router";
 import { productSections } from "@/lib/waas";
 
 export function Storefront() {
   const { data } = useSuspenseQuery(botsQuery);
   const { lang } = useLang(); const fa = lang === "fa";
-  const [platform, setPlatform] = useState("all"); const [category, setCategory] = useState("all"); const [search, setSearch] = useState("");
+  const { q } = useSearch({ strict: false });
+  const search = q ?? "";
+  const navigate = useNavigate();
+  const setSearch = (q: string) => { void navigate({ to: "/shop", search: { q }, replace: true }); };
+  const [platform, setPlatform] = useState("all"); const [category, setCategory] = useState("all");
   const products = filterProducts(data, platform, category, search);
   return <div className="mx-auto max-w-7xl px-4 pt-12">
     <div className="flex items-end justify-between gap-6 flex-wrap pb-8 border-b border-border"><div><p className="text-accent text-sm mb-3" dir="ltr">SK.TEAM / STORE</p><h1 className="text-3xl md:text-5xl font-black mb-4">{fa ? "محصولات و پلتفرم‌های SK Team" : "SK Team products & platforms"}</h1><p className="text-muted-foreground">{fa ? "پلتفرم اجاره سایت، ربات‌ها، هوش مصنوعی، طراحی سایت و توسعه سفارشی" : "Site rental, bots, AI, web design and custom development"}</p></div><div className="relative w-full sm:w-72"><Search className="absolute start-3 top-3 h-4 w-4 text-muted-foreground"/><Input aria-label={fa ? "جستجوی محصولات" : "Search products"} placeholder={fa ? "جستجوی ربات…" : "Search bots…"} className="ps-10 h-10" value={search} onChange={e => setSearch(e.target.value)}/></div></div>

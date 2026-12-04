@@ -1,10 +1,12 @@
+import { pageMeta } from "@/lib/seo";
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useState, useEffect } from 'react';
 import { useCart, removeFromCart, setCartItems } from '@/lib/cart';
 import { supabase } from '@/integrations/supabase/client';
 import { formatToman } from '@/lib/commerce';
 
-export const Route = createFileRoute('/cart')({
+export const Route = createFileRoute('/cart')({ staticData: { sitemap: false },
+  head: () => ({ meta: [...pageMeta("سبد خرید | SK Team", "مدیریت محصولات و اشتراک‌های انتخاب‌شده در سبد خرید SK Team."), { name: "robots", content: "noindex" }] }),
   component: CartPage,
 });
 

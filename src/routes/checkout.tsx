@@ -1,10 +1,12 @@
+import { pageMeta } from "@/lib/seo";
 import { createFileRoute, useNavigate, Link } from '@tanstack/react-router';
 import { useState, useEffect } from 'react';
 import { useCart, clearCart } from '@/lib/cart';
 import { supabase } from '@/integrations/supabase/client';
 import { formatToman } from '@/lib/commerce';
 
-export const Route = createFileRoute('/checkout')({
+export const Route = createFileRoute('/checkout')({ staticData: { sitemap: false },
+  head: () => ({ meta: [...pageMeta("تسویه حساب | SK Team", "ثبت سفارش و پرداخت امن اشتراک‌های SK Team."), { name: "robots", content: "noindex" }] }),
   component: CheckoutPage,
 });
 

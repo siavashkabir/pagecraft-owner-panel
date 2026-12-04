@@ -6,7 +6,7 @@ import { BotCard } from "@/components/site/BotCard";
 import { PageHero } from "./about";
 import { Storefront } from "@/components/site/Storefront";
 
-export const Route = createFileRoute("/bots/")({
+export const Route = createFileRoute("/bots/")({ staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "ربات‌ها | SK Team" },

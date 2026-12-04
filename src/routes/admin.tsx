@@ -17,8 +17,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { PaymentsTab, LicensesTab, MembersTab, CouponsTab } from "@/components/admin/OpsTabs";
 import { Receipt, KeyRound, Users, TicketPercent } from "lucide-react";
 import { serviceIconNames, ServiceIcon } from "./services";
+import { AiCopyEditor } from "@/components/admin/AiCopyEditor";
 
-export const Route = createFileRoute("/admin")({
+export const Route = createFileRoute("/admin")({ staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "پنل مدیریت | SK Team" },
@@ -192,6 +193,7 @@ function BotDialog({ bot, onClose }: { bot: Partial<Bot>; onClose: () => void })
             {months.map(m => <F key={m} label={`قیمت اشتراک ${m.toLocaleString("fa")} ماهه (تومان)`}><Input type="number" min={1} step={1} value={b[`price_${m}`] ?? ""} onChange={e => set(`price_${m}`,e.target.value === "" ? null : Number(e.target.value))}/></F>)}
             <div className="flex items-center gap-3 pt-6"><Switch checked={b.published ?? true} onCheckedChange={(v) => set("published", v)} /><Label>نمایش در سایت</Label></div>
           </div>
+          <AiCopyEditor title={b.title_fa ?? ""} platform={b.platform ?? "telegram"} onApply={copy => setB(previous => ({ ...previous, ...copy }))} />
           <Button disabled={busy} onClick={save} className="bg-gradient-primary text-primary-foreground">ذخیره</Button>
         </div>
       </DialogContent>

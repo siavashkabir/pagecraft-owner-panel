@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { PageHero } from "./about";
 
-export const Route = createFileRoute("/contact")({
+export const Route = createFileRoute("/contact")({ staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "تماس با ما | SK Team" },

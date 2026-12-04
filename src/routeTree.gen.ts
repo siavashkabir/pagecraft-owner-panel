@@ -19,6 +19,7 @@ import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as SaasRouteImport } from './routes/saas'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as BotsIndexRouteImport } from './routes/bots.index'
 import { Route as BotsSlugRouteImport } from './routes/bots.$slug'
@@ -76,6 +77,11 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -122,6 +128,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/saas': typeof SaasRoute
   '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/bots/$slug': typeof BotsSlugRoute
   '/services/custom-bot': typeof ServicesCustomBotRoute
@@ -140,6 +147,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/saas': typeof SaasRoute
   '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/bots/$slug': typeof BotsSlugRoute
   '/services/custom-bot': typeof ServicesCustomBotRoute
@@ -160,6 +168,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/saas': typeof SaasRoute
   '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/bots/$slug': typeof BotsSlugRoute
   '/services_/custom-bot': typeof ServicesCustomBotRoute
@@ -180,6 +189,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/saas'
     | '/services'
+    | '/sitemap.xml'
     | '/dashboard'
     | '/bots/$slug'
     | '/services/custom-bot'
@@ -198,6 +208,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/saas'
     | '/services'
+    | '/sitemap.xml'
     | '/dashboard'
     | '/bots/$slug'
     | '/services/custom-bot'
@@ -217,6 +228,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/saas'
     | '/services'
+    | '/sitemap.xml'
     | '/_authenticated/dashboard'
     | '/bots/$slug'
     | '/services_/custom-bot'
@@ -237,6 +249,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   SaasRoute: typeof SaasRoute
   ServicesRoute: typeof ServicesRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BotsSlugRoute: typeof BotsSlugRoute
   ServicesCustomBotRoute: typeof ServicesCustomBotRoute
   ServicesWebDesignRoute: typeof ServicesWebDesignRoute
@@ -317,6 +330,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
       path: '/dashboard'
@@ -391,6 +411,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   SaasRoute: SaasRoute,
   ServicesRoute: ServicesRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   BotsSlugRoute: BotsSlugRoute,
   ServicesCustomBotRoute: ServicesCustomBotRoute,
   ServicesWebDesignRoute: ServicesWebDesignRoute,

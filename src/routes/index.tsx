@@ -8,7 +8,7 @@ import { botsQuery, servicesQuery, settingsQuery } from "@/lib/content";
 import { useLang } from "@/lib/lang";
 import { ServiceIcon } from "./services";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/")({ staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "SK Team | با SK Team به آینده سفر کنید" },
