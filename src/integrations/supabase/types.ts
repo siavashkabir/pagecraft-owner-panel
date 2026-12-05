@@ -30,6 +30,7 @@ export type Database = {
           title_fa: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body_en?: string
           body_fa?: string
@@ -84,6 +85,7 @@ export type Database = {
           title_en: string
           title_fa: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -137,6 +139,7 @@ export type Database = {
           payment_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_off: number
           coupon_id: string
@@ -188,6 +191,7 @@ export type Database = {
           used_count: number
           value: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           bot_ids?: string[] | null
@@ -237,6 +241,7 @@ export type Database = {
           title_en: string
           title_fa: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           desc_en?: string
@@ -277,6 +282,7 @@ export type Database = {
           status: Database["public"]["Enums"]["license_status"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           bot_id?: string | null
           created_at?: string
@@ -329,6 +335,7 @@ export type Database = {
           is_read: boolean
           name: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           contact: string
@@ -356,6 +363,7 @@ export type Database = {
           ref_id: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error?: string | null
@@ -379,7 +387,7 @@ export type Database = {
           admin_note: string | null
           bot_id: string | null
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           discount_amount: number
           id: string
           payment_id: string | null
@@ -389,11 +397,12 @@ export type Database = {
           unit_price: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           bot_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           discount_amount?: number
           id?: string
           payment_id?: string | null
@@ -407,7 +416,7 @@ export type Database = {
           admin_note?: string | null
           bot_id?: string | null
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           discount_amount?: number
           id?: string
           payment_id?: string | null
@@ -456,6 +465,7 @@ export type Database = {
           subtotal: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_note?: string | null
           amount: number
@@ -523,6 +533,7 @@ export type Database = {
           title_en: string
           title_fa: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           desc_en?: string
@@ -557,17 +568,18 @@ export type Database = {
         Row: {
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -579,6 +591,7 @@ export type Database = {
           note_fa: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bot_id: string
           install_url?: string | null
@@ -611,6 +624,7 @@ export type Database = {
           referral_code: string
           referred_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -636,6 +650,7 @@ export type Database = {
           reward_coupon_id: string | null
           rewarded_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -672,6 +687,7 @@ export type Database = {
           status: Database["public"]["Enums"]["moderation_status"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           bot_id: string
@@ -706,6 +722,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
@@ -722,23 +739,70 @@ export type Database = {
         Row: {
           last_seen: string
           message: string | null
-          meta: Json
+          meta: NonNullable<Json>
           name: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           last_seen?: string
           message?: string | null
-          meta?: Json
+          meta?: NonNullable<Json>
           name: string
           status?: string
         }
         Update: {
           last_seen?: string
           message?: string | null
-          meta?: Json
+          meta?: NonNullable<Json>
           name?: string
           status?: string
+        }
+        Relationships: []
+      }
+      service_pages: {
+        Row: {
+          body_en: string
+          body_fa: string
+          enabled: boolean
+          platform_url: string | null
+          price_1: number | null
+          price_12: number | null
+          price_3: number | null
+          price_6: number | null
+          slug: string
+          title_en: string
+          title_fa: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          body_en?: string
+          body_fa?: string
+          enabled?: boolean
+          platform_url?: string | null
+          price_1?: number | null
+          price_12?: number | null
+          price_3?: number | null
+          price_6?: number | null
+          slug: string
+          title_en?: string
+          title_fa: string
+          updated_at?: string
+        }
+        Update: {
+          body_en?: string
+          body_fa?: string
+          enabled?: boolean
+          platform_url?: string | null
+          price_1?: number | null
+          price_12?: number | null
+          price_3?: number | null
+          price_6?: number | null
+          slug?: string
+          title_en?: string
+          title_fa?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -753,6 +817,7 @@ export type Database = {
           title_en: string
           title_fa: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           desc_en?: string
@@ -779,17 +844,18 @@ export type Database = {
         Row: {
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -802,6 +868,7 @@ export type Database = {
           is_staff: boolean
           ticket_id: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body: string
@@ -838,6 +905,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -872,6 +940,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -902,9 +971,9 @@ export type Database = {
         }
         Returns: undefined
       }
-      _require_admin: { Args: never; Returns: undefined }
+      _require_admin: { Args: Record<PropertyKey, never>; Returns: undefined }
       admin_list_customers: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           active_licenses_count: number
           created_at: string
@@ -928,7 +997,7 @@ export type Database = {
         }[]
       }
       admin_secret_status: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           hint: string
           is_set: boolean
@@ -948,7 +1017,7 @@ export type Database = {
         }
         Returns: undefined
       }
-      admin_system_status: { Args: never; Returns: Json }
+      admin_system_status: { Args: Record<PropertyKey, never>; Returns: Json }
       bot_rating_summary: {
         Args: { p_bot: string }
         Returns: {
@@ -971,7 +1040,7 @@ export type Database = {
         Args: { p_authority: string; p_payment: string; p_ref: string }
         Returns: undefined
       }
-      get_checkout_options: { Args: never; Returns: Json }
+      get_checkout_options: { Args: Record<PropertyKey, never>; Returns: Json }
       get_public_reviews: {
         Args: { p_bot: string; p_limit?: number }
         Returns: {
@@ -993,7 +1062,7 @@ export type Database = {
         Args: { setting_key: string; setting_value: Json }
         Returns: boolean
       }
-      my_referral_summary: { Args: never; Returns: Json }
+      my_referral_summary: { Args: Record<PropertyKey, never>; Returns: Json }
       quote_cart: { Args: { coupon_code?: string; items: Json }; Returns: Json }
       submit_card_receipt: {
         Args: {

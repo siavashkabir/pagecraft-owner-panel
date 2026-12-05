@@ -1,0 +1,5 @@
+import { z } from 'zod';
+export const checkoutOptionsSchema = z.object({ card_to_card: z.object({ enabled: z.boolean(), cards: z.array(z.object({ number: z.string(), holder: z.string().optional(), bank: z.string().optional() })).default([]), instructions_fa: z.string().nullable().optional(), instructions_en: z.string().nullable().optional() }), gateway: z.object({ enabled: z.boolean(), provider: z.string().nullable().optional() }) });
+export type CheckoutOptions = z.infer<typeof checkoutOptionsSchema>;
+export function validateReceipt(file: Pick<File, 'size' | 'type'>) { if (!['image/jpeg','image/png','image/webp','application/pdf'].includes(file.type)) return 'رسید باید تصویر JPG، PNG، WebP یا فایل PDF باشد.'; if (file.size > 5 * 1024 * 1024) return 'حجم رسید نباید بیشتر از ۵ مگابایت باشد.'; if (file.size === 0) return 'فایل رسید خالی است.'; return null; }
+export const paymentLabels: Record<string,string> = { initiated:'در انتظار ارسال رسید',awaiting_review:'رسید در حال بررسی',paid:'پرداخت تأیید شد',rejected:'رسید رد شد',failed:'پرداخت لغو یا ناموفق',refunded:'بازگشت وجه' };
