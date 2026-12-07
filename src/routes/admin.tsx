@@ -18,6 +18,8 @@ import { PaymentsTab, LicensesTab, MembersTab, CouponsTab } from "@/components/a
 import { Receipt, KeyRound, Users, TicketPercent } from "lucide-react";
 import { serviceIconNames, ServiceIcon } from "./services";
 import { AiCopyEditor } from "@/components/admin/AiCopyEditor";
+import { PaymentSettingsTab, ServicePagesTab, StylesTab, TicketsTab } from "@/components/admin/ContentTabs";
+import { CreditCard, FileText, Palette, LifeBuoy } from "lucide-react";
 
 export const Route = createFileRoute("/admin")({ staticData: { sitemap: false },
   head: () => ({
@@ -34,7 +36,7 @@ export const Route = createFileRoute("/admin")({ staticData: { sitemap: false },
   component: Admin,
 });
 
-type Tab = "general" | "bots" | "services" | "messages" | "payments" | "licenses" | "members" | "coupons";
+type Tab = "general" | "bots" | "services" | "messages" | "payments" | "licenses" | "members" | "coupons" | "paysettings" | "pages" | "styles" | "tickets";
 
 function Admin() {
   const nav = useNavigate();
@@ -68,7 +70,7 @@ function Admin() {
       </div>
     );
 
-  const tabs: [Tab, string, typeof BotIcon][] = [["payments", "سفارش‌ها و پرداخت‌ها", Receipt], ["licenses", "لایسنس‌ها", KeyRound], ["members", "اعضا", Users], ["coupons", "کدهای تخفیف", TicketPercent], ["bots", "ربات‌ها", BotIcon], ["services", "خدمات", Layers], ["general", "تنظیمات و متن‌ها", Settings], ["messages", "پیام‌ها", Inbox]];
+  const tabs: [Tab, string, typeof BotIcon][] = [["payments", "سفارش‌ها و پرداخت‌ها", Receipt], ["licenses", "لایسنس‌ها", KeyRound], ["members", "اعضا", Users], ["coupons", "کدهای تخفیف", TicketPercent], ["paysettings", "تنظیمات پرداخت", CreditCard], ["tickets", "تیکت‌ها", LifeBuoy], ["pages", "صفحات خدمات و تعرفه", FileText], ["styles", "سبک‌های طراحی", Palette], ["bots", "ربات‌ها", BotIcon], ["services", "خدمات", Layers], ["general", "تنظیمات و متن‌ها", Settings], ["messages", "پیام‌ها", Inbox]];
   return (
     <div dir="rtl" className="min-h-screen flex flex-col md:flex-row">
       <aside className="md:w-64 md:min-h-screen bg-sidebar border-e border-sidebar-border p-4 flex md:flex-col gap-2 overflow-x-auto">
@@ -95,6 +97,10 @@ function Admin() {
         {tab === "licenses" && <LicensesTab />}
         {tab === "members" && <MembersTab />}
         {tab === "coupons" && <CouponsTab />}
+        {tab === "paysettings" && <PaymentSettingsTab />}
+        {tab === "pages" && <ServicePagesTab />}
+        {tab === "styles" && <StylesTab />}
+        {tab === "tickets" && <TicketsTab />}
       </main>
     </div>
   );
