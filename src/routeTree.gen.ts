@@ -17,9 +17,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as SaasRouteImport } from './routes/saas'
 import { Route as ServicesRouteImport } from './routes/services'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as BotsIndexRouteImport } from './routes/bots.index'
 import { Route as BotsSlugRouteImport } from './routes/bots.$slug'
@@ -27,7 +25,6 @@ import { Route as ServicesCustomBotRouteImport } from './routes/services_.custom
 import { Route as ServicesWebDesignRouteImport } from './routes/services_.web-design'
 import { Route as ShopIndexRouteImport } from './routes/shop.index'
 import { Route as ShopIdRouteImport } from './routes/shop.$id'
-import { Route as AuthenticatedPaymentIdRouteImport } from './routes/_authenticated/payment.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -68,19 +65,9 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SaasRoute = SaasRouteImport.update({
-  id: '/saas',
-  path: '/saas',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
@@ -118,11 +105,6 @@ const ShopIdRoute = ShopIdRouteImport.update({
   path: '/shop/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedPaymentIdRoute = AuthenticatedPaymentIdRouteImport.update({
-  id: '/payment/$id',
-  path: '/payment/$id',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -132,9 +114,7 @@ export interface FileRoutesByFullPath {
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
-  '/saas': typeof SaasRoute
   '/services': typeof ServicesRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/bots/$slug': typeof BotsSlugRoute
   '/services/custom-bot': typeof ServicesCustomBotRoute
@@ -142,7 +122,6 @@ export interface FileRoutesByFullPath {
   '/shop/$id': typeof ShopIdRoute
   '/bots/': typeof BotsIndexRoute
   '/shop/': typeof ShopIndexRoute
-  '/payment/$id': typeof AuthenticatedPaymentIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -152,9 +131,7 @@ export interface FileRoutesByTo {
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
-  '/saas': typeof SaasRoute
   '/services': typeof ServicesRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/bots/$slug': typeof BotsSlugRoute
   '/services/custom-bot': typeof ServicesCustomBotRoute
@@ -162,7 +139,6 @@ export interface FileRoutesByTo {
   '/shop/$id': typeof ShopIdRoute
   '/bots': typeof BotsIndexRoute
   '/shop': typeof ShopIndexRoute
-  '/payment/$id': typeof AuthenticatedPaymentIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -174,9 +150,7 @@ export interface FileRoutesById {
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
-  '/saas': typeof SaasRoute
   '/services': typeof ServicesRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/bots/$slug': typeof BotsSlugRoute
   '/services_/custom-bot': typeof ServicesCustomBotRoute
@@ -184,7 +158,6 @@ export interface FileRoutesById {
   '/shop/$id': typeof ShopIdRoute
   '/bots/': typeof BotsIndexRoute
   '/shop/': typeof ShopIndexRoute
-  '/_authenticated/payment/$id': typeof AuthenticatedPaymentIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -196,9 +169,7 @@ export interface FileRouteTypes {
     | '/cart'
     | '/checkout'
     | '/contact'
-    | '/saas'
     | '/services'
-    | '/sitemap.xml'
     | '/dashboard'
     | '/bots/$slug'
     | '/services/custom-bot'
@@ -206,7 +177,6 @@ export interface FileRouteTypes {
     | '/shop/$id'
     | '/bots/'
     | '/shop/'
-    | '/payment/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -216,9 +186,7 @@ export interface FileRouteTypes {
     | '/cart'
     | '/checkout'
     | '/contact'
-    | '/saas'
     | '/services'
-    | '/sitemap.xml'
     | '/dashboard'
     | '/bots/$slug'
     | '/services/custom-bot'
@@ -226,7 +194,6 @@ export interface FileRouteTypes {
     | '/shop/$id'
     | '/bots'
     | '/shop'
-    | '/payment/$id'
   id:
     | '__root__'
     | '/'
@@ -237,9 +204,7 @@ export interface FileRouteTypes {
     | '/cart'
     | '/checkout'
     | '/contact'
-    | '/saas'
     | '/services'
-    | '/sitemap.xml'
     | '/_authenticated/dashboard'
     | '/bots/$slug'
     | '/services_/custom-bot'
@@ -247,7 +212,6 @@ export interface FileRouteTypes {
     | '/shop/$id'
     | '/bots/'
     | '/shop/'
-    | '/_authenticated/payment/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -259,9 +223,7 @@ export interface RootRouteChildren {
   CartRoute: typeof CartRoute
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
-  SaasRoute: typeof SaasRoute
   ServicesRoute: typeof ServicesRoute
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BotsSlugRoute: typeof BotsSlugRoute
   ServicesCustomBotRoute: typeof ServicesCustomBotRoute
   ServicesWebDesignRoute: typeof ServicesWebDesignRoute
@@ -328,25 +290,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/saas': {
-      id: '/saas'
-      path: '/saas'
-      fullPath: '/saas'
-      preLoaderRoute: typeof SaasRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/services': {
       id: '/services'
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/dashboard': {
@@ -398,24 +346,15 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/payment/$id': {
-      id: '/_authenticated/payment/$id'
-      path: '/payment/$id'
-      fullPath: '/payment/$id'
-      preLoaderRoute: typeof AuthenticatedPaymentIdRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
-  AuthenticatedPaymentIdRoute: typeof AuthenticatedPaymentIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
-  AuthenticatedPaymentIdRoute: AuthenticatedPaymentIdRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -430,9 +369,7 @@ const rootRouteChildren: RootRouteChildren = {
   CartRoute: CartRoute,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
-  SaasRoute: SaasRoute,
   ServicesRoute: ServicesRoute,
-  SitemapDotxmlRoute: SitemapDotxmlRoute,
   BotsSlugRoute: BotsSlugRoute,
   ServicesCustomBotRoute: ServicesCustomBotRoute,
   ServicesWebDesignRoute: ServicesWebDesignRoute,

@@ -11,23 +11,14 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { ParticleBg } from "./ParticleBg";
 import { NixieClock } from "./NixieClock";
 import { CartIcon } from "./CartIcon";
-import { GlobalSearch } from "./GlobalSearch";
 
 const nav = [
   { to: "/", k: "home" },
   { to: "/shop", k: "bots" },
-  { to: "/saas", k: "saas" },
   { to: "/services", k: "services" },
   { to: "/about", k: "about" },
   { to: "/contact", k: "contact" },
 ] as const;
-
-type NavKey = (typeof nav)[number]["k"];
-function label(k: NavKey, lang: string, t: (k: Exclude<NavKey, "saas">) => string) {
-  if (k === "bots") return lang === "fa" ? "فروشگاه" : "Store";
-  if (k === "saas") return lang === "fa" ? "اجاره سایت" : "Site rental";
-  return t(k);
-}
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   const { t, lang, setLang } = useLang();
@@ -46,13 +37,12 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             {nav.map((n) => (
               <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }}
                 className="px-4 py-2 rounded-full text-sm text-muted-foreground hover:text-foreground transition-colors data-[status=active]:bg-primary/15 data-[status=active]:text-primary">
-                {label(n.k, lang, t)}
+                {n.k === "bots" ? (lang === "fa" ? "فروشگاه" : "Store") : t(n.k)}
               </Link>
             ))}
           </nav>
           <NixieClock className="hidden lg:flex" />
           <div className="flex items-center gap-2">
-            <GlobalSearch />
             <CartIcon />
             <AccountMenu />
             <Button variant="ghost" size="sm" onClick={() => setLang(lang === "fa" ? "en" : "fa")} className="gap-1">
@@ -70,7 +60,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <nav className="md:hidden flex flex-col px-4 pb-4 gap-1">
             {nav.map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)} activeOptions={{ exact: n.to === "/" }}
-                className="px-4 py-3 rounded-xl text-muted-foreground data-[status=active]:bg-primary/15 data-[status=active]:text-primary">{label(n.k, lang, t)}</Link>
+                className="px-4 py-3 rounded-xl text-muted-foreground data-[status=active]:bg-primary/15 data-[status=active]:text-primary">{n.k === "bots" ? (lang === "fa" ? "فروشگاه" : "Store") : t(n.k)}</Link>
             ))}
           </nav>
         )}
@@ -89,7 +79,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <p className="text-sm text-muted-foreground leading-7">{lang === "fa" ? s?.hero_desc_fa : s?.hero_desc_en}</p>
           </div>
           <div className="flex flex-col gap-2 text-sm">
-            {nav.map((n) => <Link key={n.to} to={n.to} className="text-muted-foreground hover:text-primary">{label(n.k, lang, t)}</Link>)}
+            {nav.map((n) => <Link key={n.to} to={n.to} className="text-muted-foreground hover:text-primary">{t(n.k)}</Link>)}
           </div>
           <div className="grid grid-cols-2 gap-2 text-sm">
             <Social href={s?.telegram_support} icon={<Send className="h-4 w-4" />} label={t("support")} />

@@ -61,22 +61,8 @@
     {
       "idx": 8,
       "version": "7",
-      "when": 1796126400000,
-      "tag": "0008_register_panel_owner",
-      "breakpoints": true
-    },
-    {
-      "idx": 9,
-      "version": "7",
-      "when": 1796126460000,
-      "tag": "0009_enforce_single_panel_owner",
-      "breakpoints": true
-    },
-    {
-      "idx": 10,
-      "version": "7",
-      "when": 1796429921143,
-      "tag": "0010_editable_service_pages",
+      "when": 1796500000000,
+      "tag": "0011_ai_and_custom_industries",
       "breakpoints": true
     }
   ]

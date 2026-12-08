@@ -12,5 +12,3 @@ Allow: /
 
 User-agent: *
 Allow: /
-
-Sitemap: https://pagecraft-owner-panel.lovable.app/sitemap.xml

@@ -15,6 +15,3 @@
 - Product taxonomy and subscription helpers live in a browser-safe module; both legacy bot URLs and shop URLs render the same product detail to preserve published links.
 - Project service requests use validated public server functions and the existing private messages inbox, keeping contact details restricted to admins.
 - Customer account pages live under the integration-managed `_authenticated` gate and use owner-scoped RLS reads, so public browsing stays open and private screens never rely on component-only guards.
-- AI product copy is generated through an admin-authorized server function and applied only as an editable draft; publication always requires the owner's normal save action.
-- Global and storefront keyword search share browser-safe normalization; storefront query text is persisted in the URL so direct search links work.
-- Sitemap inclusion is declared on every route and dynamic products are read with paginated public credentials; private routes and unpublished records must never enter the sitemap.

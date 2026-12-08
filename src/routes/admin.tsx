@@ -14,14 +14,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { PaymentsTab, LicensesTab, MembersTab, CouponsTab } from "@/components/admin/OpsTabs";
-import { Receipt, KeyRound, Users, TicketPercent } from "lucide-react";
 import { serviceIconNames, ServiceIcon } from "./services";
-import { AiCopyEditor } from "@/components/admin/AiCopyEditor";
-import { PaymentSettingsTab, ServicePagesTab, StylesTab, TicketsTab } from "@/components/admin/ContentTabs";
-import { CreditCard, FileText, Palette, LifeBuoy } from "lucide-react";
 
-export const Route = createFileRoute("/admin")({ staticData: { sitemap: false },
+export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
       { title: "پنل مدیریت | SK Team" },
@@ -36,7 +31,7 @@ export const Route = createFileRoute("/admin")({ staticData: { sitemap: false },
   component: Admin,
 });
 
-type Tab = "general" | "bots" | "services" | "messages" | "payments" | "licenses" | "members" | "coupons" | "paysettings" | "pages" | "styles" | "tickets";
+type Tab = "general" | "bots" | "services" | "messages";
 
 function Admin() {
   const nav = useNavigate();
@@ -70,7 +65,7 @@ function Admin() {
       </div>
     );
 
-  const tabs: [Tab, string, typeof BotIcon][] = [["payments", "سفارش‌ها و پرداخت‌ها", Receipt], ["licenses", "لایسنس‌ها", KeyRound], ["members", "اعضا", Users], ["coupons", "کدهای تخفیف", TicketPercent], ["paysettings", "تنظیمات پرداخت", CreditCard], ["tickets", "تیکت‌ها", LifeBuoy], ["pages", "صفحات خدمات و تعرفه", FileText], ["styles", "سبک‌های طراحی", Palette], ["bots", "ربات‌ها", BotIcon], ["services", "خدمات", Layers], ["general", "تنظیمات و متن‌ها", Settings], ["messages", "پیام‌ها", Inbox]];
+  const tabs: [Tab, string, typeof BotIcon][] = [["bots", "ربات‌ها", BotIcon], ["services", "خدمات", Layers], ["general", "تنظیمات و متن‌ها", Settings], ["messages", "پیام‌ها", Inbox]];
   return (
     <div dir="rtl" className="min-h-screen flex flex-col md:flex-row">
       <aside className="md:w-64 md:min-h-screen bg-sidebar border-e border-sidebar-border p-4 flex md:flex-col gap-2 overflow-x-auto">
@@ -93,14 +88,6 @@ function Admin() {
         {tab === "services" && <ServicesTab />}
         {tab === "general" && <GeneralTab />}
         {tab === "messages" && <MessagesTab />}
-        {tab === "payments" && <PaymentsTab />}
-        {tab === "licenses" && <LicensesTab />}
-        {tab === "members" && <MembersTab />}
-        {tab === "coupons" && <CouponsTab />}
-        {tab === "paysettings" && <PaymentSettingsTab />}
-        {tab === "pages" && <ServicePagesTab />}
-        {tab === "styles" && <StylesTab />}
-        {tab === "tickets" && <TicketsTab />}
       </main>
     </div>
   );
@@ -199,7 +186,6 @@ function BotDialog({ bot, onClose }: { bot: Partial<Bot>; onClose: () => void })
             {months.map(m => <F key={m} label={`قیمت اشتراک ${m.toLocaleString("fa")} ماهه (تومان)`}><Input type="number" min={1} step={1} value={b[`price_${m}`] ?? ""} onChange={e => set(`price_${m}`,e.target.value === "" ? null : Number(e.target.value))}/></F>)}
             <div className="flex items-center gap-3 pt-6"><Switch checked={b.published ?? true} onCheckedChange={(v) => set("published", v)} /><Label>نمایش در سایت</Label></div>
           </div>
-          <AiCopyEditor title={b.title_fa ?? ""} platform={b.platform ?? "telegram"} onApply={copy => setB(previous => ({ ...previous, ...copy }))} />
           <Button disabled={busy} onClick={save} className="bg-gradient-primary text-primary-foreground">ذخیره</Button>
         </div>
       </DialogContent>
@@ -260,6 +246,7 @@ const generalFields: [keyof General, string, boolean?][] = [
   ["about_fa", "متن درباره ما (فارسی)", true], ["about_en", "About text", true],
   ["telegram_support", "لینک پشتیبانی تلگرام"], ["telegram_channel", "لینک کانال تلگرام"],
   ["email", "ایمیل"], ["instagram", "لینک اینستاگرام"], ["website", "آدرس سایت (برای QR)"],
+  ["ai_android_app_url" as any, "لینک دانلود مستقیم اپلیکیشن اندروید SK AI"],
 ];
 
 function GeneralTab() {

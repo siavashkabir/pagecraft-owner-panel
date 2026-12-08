@@ -14,7 +14,7 @@ export function formatToman(amount: number | null | undefined, lang: 'fa' | 'en'
   
   if (lang === 'fa') {
     const faDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
-    const faFormatted = formatted.replace(/\d/g, (d) => faDigits[parseInt(d)] ?? d);
+    const faFormatted = formatted.replace(/\d/g, (d) => faDigits[parseInt(d)]);
     return `${faFormatted} تومان`;
   }
   

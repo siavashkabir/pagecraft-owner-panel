@@ -18,7 +18,6 @@ import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
-import { authCallbackError, canonicalSiteUrl } from "@/lib/auth";
 
 function NotFoundComponent() {
   return (
@@ -80,7 +79,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({ staticData: { sitemap: false },
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -129,22 +128,7 @@ function RootComponent() {
   const bare = path.startsWith("/admin") || path.startsWith("/auth");
 
   useEffect(() => {
-    const canonicalUrl = canonicalSiteUrl(window.location);
-    if (canonicalUrl) {
-      window.location.replace(canonicalUrl);
-      return;
-    }
-
-    if (path !== "/auth" && authCallbackError(window.location.hash)) {
-      window.location.replace(`/auth${window.location.hash}`);
-      return;
-    }
-
     const { data } = supabase.auth.onAuthStateChange((event) => {
-      if (event === "PASSWORD_RECOVERY" && path !== "/auth") {
-        window.location.replace(`/auth${window.location.hash}`);
-        return;
-      }
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
       if (event === "SIGNED_OUT") {
         queryClient.setQueryData(["auth-session"], null);
@@ -154,7 +138,7 @@ function RootComponent() {
       if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
     });
     return () => data.subscription.unsubscribe();
-  }, [path, queryClient, router]);
+  }, [queryClient, router]);
 
   return (
     <QueryClientProvider client={queryClient}>

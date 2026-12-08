@@ -13,7 +13,7 @@ export function ServiceIcon({ name }: { name: string }) {
   return <I className="h-7 w-7" />;
 }
 
-export const Route = createFileRoute("/services")({ staticData: { sitemap: true },
+export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
       { title: "خدمات | SK Team" },
